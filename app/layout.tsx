@@ -1,56 +1,75 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bebas_Neue, IBM_Plex_Mono, Inter, Inter_Tight } from "next/font/google";
 import Script from "next/script";
+import { headers } from "next/headers";
+import { getLocale } from "next-intl/server";
 import "./globals.css";
-import { Bebas_Neue, IBM_Plex_Mono } from 'next/font/google';
 import { Analytics } from "@vercel/analytics/next";
+import { JsonLd } from "./components/json-ld";
+import { furnitureStoreJsonLd } from "./lib/structured-data";
+import { SITE_DEFAULT_IMAGE, SITE_NAME, SITE_URL, htmlLang } from "./lib/site";
+
+export const dynamic = "force-dynamic";
 
 const GOOGLE_ADS_ID = "AW-18407800167";
 const META_PIXEL_ID = "1066903319158002";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
   subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  display: "swap",
 });
 
 const bebasNeue = Bebas_Neue({
-  variable: '--font-bebas-neue',
-  subsets: ['latin'],
-  weight: '400',
-  display: 'swap',
+  variable: "--font-bebas-neue",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
 });
 
 const ibmPlexMono = IBM_Plex_Mono({
-  variable: '--font-ibm-plex-mono',
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  display: 'swap',
+  variable: "--font-ibm-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.tiles.rs';
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: 'Tiles | Tile it your way',
-  description: 'Tile it your way. Handcrafted tables from tiles, marble, and mirror panels. Custom designs for your space.',
-  keywords: ['tiles', 'custom tables', 'handcrafted furniture', 'marble tables', 'mirror tables', 'tile furniture', 'custom design', 'club table', 'table', 'tiled table', 'tiles', 'mosaic table', 'mirror table', 'stolovi', 'nocni stocic', 'stolovi od plocica', 'ogledalo stolovi', 'mermer stolovi','coffee tables', 'rucno radjeni stolovi', 'stolovi plocice', 'stolovi mermer', 'mermerni stolovi', 'stolovi od ogledala', 'stolovi ogledalo', 'stolovi plocice u boji','stolovi male plocice'],
-  authors: [{ name: 'Tiles' }],
-  creator: 'Tiles',
-  publisher: 'Tiles',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} | Tile it your way`,
+    template: `%s`,
+  },
+  description:
+    "Handmade ceramic tile tables made to measure in Novi Sad. Delivery across Serbia.",
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
   icons: {
-    icon: "/favicon.ico",
-    apple: "/favicon.ico",
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
+  manifest: "/site.webmanifest",
+  themeColor: "#FFFFFF",
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
   robots: {
     index: true,
     follow: true,
@@ -60,51 +79,63 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    type: 'website',
-    title: 'Tiles | Tile it your way',
-    description: 'Tile it your way. Handcrafted tables from tiles, marble, and mirror panels. Custom designs for your space.',
-    url: siteUrl,
-    siteName: 'Tiles',
+    type: "website",
+    title: `${SITE_NAME} | Tile it your way`,
+    description:
+      "Handmade ceramic tile tables made to measure in Novi Sad. Delivery across Serbia.",
+    url: SITE_URL,
+    siteName: SITE_NAME,
     images: [
       {
-        url: `${siteUrl}/maintilesnew.jpg`,
-        width: 2320,
-        height: 1280,
-        alt: 'Tiles - Custom tile tables',
-        type: 'image/png',
+        url: SITE_DEFAULT_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "Tiles ceramic coffee table",
+        type: "image/jpeg",
       },
     ],
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Tiles | Tile it your way',
-    description: 'Tile it your way. Handcrafted tables from tiles, marble, and mirror panels. Custom designs for your space.',
-    images: [
-      {
-        url: `${siteUrl}/maintilesnew.jpg`,
-        width: 2320,
-        height: 1280,
-        alt: 'Tiles - Custom tile tables',
-      },
-    ],
+    card: "summary_large_image",
+    title: `${SITE_NAME} | Tile it your way`,
+    description:
+      "Handmade ceramic tile tables made to measure in Novi Sad. Delivery across Serbia.",
+    images: [SITE_DEFAULT_IMAGE],
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const headerStore = await headers();
+  const headerLocale = headerStore.get("x-tiles-locale");
+  let locale =
+    headerLocale === "en" || headerLocale === "sr" ? headerLocale : "sr";
+  if (!headerLocale) {
+    try {
+      locale = await getLocale();
+    } catch {
+      locale = "sr";
+    }
+  }
+
   return (
-    <html suppressHydrationWarning className="overflow-x-hidden">
+    <html
+      lang={htmlLang(locale)}
+      suppressHydrationWarning
+      className="overflow-x-hidden"
+    >
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${bebasNeue.variable} ${ibmPlexMono.variable} antialiased overflow-x-hidden`}
+        className={`${inter.variable} ${interTight.variable} ${bebasNeue.variable} ${ibmPlexMono.variable} antialiased overflow-x-clip`}
       >
+        <JsonLd data={furnitureStoreJsonLd()} />
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <Script id="google-ads" strategy="afterInteractive">
+        <Script id="google-ads" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -112,7 +143,7 @@ export default function RootLayout({
             gtag('config', '${GOOGLE_ADS_ID}');
           `}
         </Script>
-        <Script id="meta-pixel" strategy="afterInteractive">
+        <Script id="meta-pixel" strategy="lazyOnload">
           {`
             !function(f,b,e,v,n,t,s)
             {if(f.fbq)return;n=f.fbq=function(){n.callMethod?

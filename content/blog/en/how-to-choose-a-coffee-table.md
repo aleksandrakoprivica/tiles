@@ -1,6 +1,6 @@
 ---
 title: "How to choose a coffee table for the living room"
-description: "Coffee table sizes beside the sofa, height, and why ceramic coffee tables work in a real living room. Custom TILES tables."
+description: "Coffee table sizes beside the sofa, height, and why ceramic coffee tables work in a real living room. Custom Tiles tables."
 slug: how-to-choose-a-coffee-table
 alternateSlug: kako-izabrati-klub-sto
 date: "2026-08-19"
@@ -16,12 +16,12 @@ A coffee table should be about two thirds the sofa length. A 240 cm sofa usually
 
 ## Why ceramic coffee tables
 
-Ceramic tables handle cups, vases and daily wiping. A ceramic coffee table does not need coasters like unfinished wood. Marble on a coffee table reads cooler. Mirror on a coffee table spreads light in a small living room. TILES coffee tables are made to measure: ceramic format, colour and edge are yours.
+Ceramic tables handle cups, vases and daily wiping. A ceramic coffee table does not need coasters like unfinished wood. Tiles with a marble look read cooler and stay easier to care for than natural stone. Tiles coffee tables are made to measure: ceramic format, colour and edge are yours.
 
-See the [Mono](/en/mono), [Mosaic](/en/mosaic) and [Mirror](/en/mirror) collections.
+See the [Mono](/en/mono) and [Mosaic](/en/mosaic) collections.
 
 ## Coffee table style
 
-A quiet Mono coffee table calms the room. A Mosaic coffee table becomes the living room focus. A Mirror coffee table helps a narrow apartment. Whatever the pattern, it is still a coffee table — function first.
+A quiet Mono coffee table calms the room. A Mosaic coffee table becomes the living room focus. Whatever the pattern, it is still a coffee table — function first.
 
 Send a plan or a living room photo via [contact](/en/contact). We will suggest coffee table size and material.

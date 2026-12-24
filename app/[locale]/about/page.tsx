@@ -1,31 +1,35 @@
-import Link from "next/link";
-import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import Image from 'next/image';
+import { getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { generateMetadata as genMeta } from '../../lib/metadata';
+import { Container } from '../../components/container';
+import { Button } from '../../components/button';
+import { SectionHeading } from '../../components/section-heading';
+import { JsonLd } from '../../components/json-ld';
+import { breadcrumbJsonLd } from '../../lib/structured-data';
 
 export const dynamic = 'force-dynamic';
 export const dynamicParams = true;
 
 export async function generateMetadata({
-  params
+  params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'aboutPage' });
-  
+
   return genMeta({
-    title: t('title'),
-    description: t('subtitle'),
-    image: '/stacked.png',
+    title: t('metaTitle'),
+    description: t('metaDescription'),
+    image: '/images/enterijer-kamen.jpg',
     path: `/${locale}/about`,
     locale,
   });
 }
 
 export default async function AboutPage({
-  params
+  params,
 }: {
   params: Promise<{ locale: string }>;
 }) {
@@ -33,137 +37,84 @@ export default async function AboutPage({
   const t = await getTranslations({ locale, namespace: 'aboutPage' });
   const common = await getTranslations({ locale, namespace: 'common' });
 
+  const values = [
+    { title: t('value1Title'), copy: t('value1Copy') },
+    { title: t('value2Title'), copy: t('value2Copy') },
+    { title: t('value3Title'), copy: t('value3Copy') },
+    { title: t('value4Title'), copy: t('value4Copy') },
+  ];
+
+  const story = [t('story1'), t('story2'), t('story3')];
+
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div className="max-w-6xl mx-auto px-4 md:px-8 pt-6">
-        <Link
-          href={`/${locale}`}
-          className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-foreground/60 hover:text-foreground transition-colors"
-          style={{ fontFamily: "var(--font-ibm-plex-mono)" }}
-        >
-          <svg
-            className="w-3 h-3"
-            viewBox="0 0 12 12"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M4.5 2L1 6L4.5 10"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M1 6H11"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-          </svg>
-          {common('backHome')}
-        </Link>
-      </div>
+    <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: common('home'), path: `/${locale}` },
+          { name: common('about'), path: `/${locale}/about` },
+        ])}
+      />
+      <Container as="section" className="pb-20 pt-14">
+        <p className="mb-6 mt-0 text-[13px] text-[#5F5F5F]">{t('eyebrow')}</p>
+        <h1 className="m-0 max-w-[1000px] font-[family-name:var(--font-inter-tight)] text-[clamp(44px,6vw,92px)] font-light leading-none tracking-[-2.5px] text-[#111111]">
+          {t('title')}
+        </h1>
+      </Container>
 
-      {/* Hero */}
-      <section className="max-w-6xl mx-auto px-4 md:px-8 py-12 md:py-20">
-        <div className="space-y-12">
-          <div className="space-y-4">
-            <h1
-              className="text-5xl md:text-7xl leading-tight"
-              style={{ fontFamily: "var(--font-bebas-neue)" }}
-            >
-              {t('title')}
-            </h1>
-            <p
-              className="text-base md:text-lg text-foreground/70 leading-relaxed"
-              style={{ fontFamily: "var(--font-ibm-plex-mono)" }}
-            >
-              {t('subtitle')}
-            </p>
-          </div>
-
-          {/* Family Story with Image */}
-          <div className="grid md:grid-cols-2 gap-10 md:gap-14 items-stretch">
-            <div className="border border-foreground/10 rounded-sm p-6 md:p-10 bg-background/80 flex flex-col">
-              <p
-                className="text-xs uppercase tracking-[0.3em] text-foreground/50 mb-4"
-                style={{ fontFamily: "var(--font-ibm-plex-mono)" }}
-              >
-                {t('familyStoryTitle')}
-              </p>
-              <div className="flex-grow space-y-4">
-                {(t.raw('familyStoryCopy') as string[]).map((paragraph, index) => (
-                  <p
-                    key={index}
-                    className="text-base md:text-lg text-foreground/80 leading-relaxed"
-                    style={{ fontFamily: "var(--font-ibm-plex-mono)" }}
-                  >
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            </div>
-
-            <div className="relative w-full aspect-[3/4] rounded-sm overflow-hidden border border-foreground/10 bg-foreground/5">
-              <Image
-                src="/stackedtables.jpeg"
-                alt="Stacked tile tables"
-                fill
-                className="object-cover"
-                sizes="(min-width: 768px) 50vw, 100vw"
-                priority
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Tiles Letters Image */}
-      <section className="max-w-6xl mx-auto px-4 md:px-8 pb-12 md:pb-16">
-        <div className="relative w-full">
+      <Container as="section" className="flex flex-wrap gap-12 md:gap-16">
+        <div className="relative min-h-[420px] min-w-0 flex-[1_1_480px] overflow-hidden md:h-[720px]">
           <Image
-            src="/tilesletters.png"
-            alt="Tiles letters"
-            width={1920}
-            height={1080}
-            className="w-full h-auto"
-            sizes="(min-width: 768px) 100vw, 100vw"
+            src="/images/enterijer-svetli.jpg"
+            alt={t('photoAlt')}
+            fill
+            priority
+            className="object-cover object-[center_72%]"
+            sizes="(min-width: 768px) 50vw, 100vw"
           />
         </div>
-      </section>
-
-      {/* Process */}
-
-
-      {/* CTA */}
-      <section className="max-w-6xl mx-auto px-4 md:px-8 pb-20 md:pb-28">
-        <div className="border border-foreground/10 rounded-sm px-6 py-10 md:px-10 md:py-14 bg-[var(--color-grey)]/5 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <div className="space-y-3">
+        <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-7 pt-2">
+          <h2 className="m-0 font-[family-name:var(--font-inter-tight)] text-[28px] font-normal tracking-[-0.5px] text-[#111111]">
+            {t('storyTitle')}
+          </h2>
+          {story.map((paragraph) => (
             <p
-              className="text-sm uppercase tracking-[0.3em] text-foreground/60"
-              style={{ fontFamily: "var(--font-ibm-plex-mono)" }}
+              key={paragraph.slice(0, 24)}
+              className="m-0 text-[17px] leading-[1.7] text-[#3F3F3D]"
             >
-              {t('ctaTitle')}
+              {paragraph}
             </p>
-            <p
-              className="text-base md:text-lg text-foreground/80 max-w-2xl"
-              style={{ fontFamily: "var(--font-ibm-plex-mono)" }}
-            >
+          ))}
+        </div>
+      </Container>
+
+      <Container as="section" className="py-[70px] md:pb-[120px] md:pt-[140px]">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {values.map((value) => (
+            <div key={value.title} className="border-t border-[#111111] pt-5">
+              <h3 className="mb-2 mt-0 text-[17px] font-medium text-[#111111]">
+                {value.title}
+              </h3>
+              <p className="m-0 text-[15px] leading-[1.6] text-[#5F5F5F]">
+                {value.copy}
+              </p>
+            </div>
+          ))}
+        </div>
+      </Container>
+
+      <section className="bg-[#F4F4F2]">
+        <Container className="flex flex-wrap items-end justify-between gap-8 py-[70px] md:py-[110px]">
+          <div className="max-w-[680px]">
+            <SectionHeading className="mb-4">{t('ctaTitle')}</SectionHeading>
+            <p className="m-0 text-base leading-[1.6] text-[#5F5F5F]">
               {t('ctaCopy')}
             </p>
           </div>
-          <Link
-            href={`/${locale}/contact`}
-            className="inline-flex items-center justify-center border border-foreground/40 px-6 py-3 text-xs uppercase tracking-[0.3em] hover:bg-foreground hover:text-background transition-colors"
-            style={{ fontFamily: "var(--font-ibm-plex-mono)" }}
-          >
+          <Button href={`/${locale}/contact`} variant="primary">
             {t('ctaButton')}
-          </Link>
-        </div>
+          </Button>
+        </Container>
       </section>
-    </div>
+    </>
   );
 }
-
-

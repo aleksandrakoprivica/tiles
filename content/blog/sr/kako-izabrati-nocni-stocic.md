@@ -53,4 +53,4 @@ Za razliku od drveta i stakla, ručno rađena keramika ne gubi na kvalitetu toko
 
 Pravi noćni stočić je onaj čija visina prati Vaš krevet, čija širina ne opterećuje prostor i čiji materijal izdrži svakodnevnu upotrebu bez gubitka kvaliteta. Drvo i staklo su solidni, uobičajeni izbori, ali kada je reč o kombinaciji izdržljivosti, jedinstvenog karaktera i lakog održavanja, ručno rađena keramika jednostavno nema konkurenciju. Jednostavan, pravougaoni oblik i autentična tekstura čine da se ovakav stočić uklopi pored gotovo svakog kreveta i u gotovo svaki stil enterijera.
 
-Pogledajte TILES kolekcije [Mono](/sr/mono), [Mosaic](/sr/mosaic) i [Mirror](/sr/mirror). Kreirajmo komad koji je baš za Vašu spavaću sobu. Pišite nam na [kontakt](/sr/contact).
+Pogledajte TILES kolekcije [Mono](/sr/mono) i [Mosaic](/sr/mosaic). Kreirajmo komad koji je baš za Vašu spavaću sobu. Pišite nam na [kontakt](/sr/contact).

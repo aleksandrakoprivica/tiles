@@ -1,11 +1,18 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useTranslations, useLocale } from 'next-intl';
+import { BrandLogo } from './brand-logo';
+import { Container } from './container';
+import { configuratorPath, isConfiguratorPath } from '../lib/configurator';
 
 export function Footer() {
   const t = useTranslations('footer');
   const locale = useLocale();
+  const pathname = usePathname();
+
+  if (isConfiguratorPath(pathname)) return null;
 
   const localizedHref = (path: string = '') => {
     const basePath = `/${locale}`;
@@ -13,155 +20,56 @@ export function Footer() {
     return path ? `${basePath}${normalizedPath}` : basePath;
   };
 
+  const linkClass =
+    'text-[#5F5F5F] no-underline hover:text-[#111111] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#111111]';
+
   return (
-    <footer className="border-t border-foreground/10 bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-          {/* Brand */}
-          <div>
-            <h3 
-              className="text-2xl font-bold text-foreground mb-4"
-              style={{ fontFamily: 'var(--font-bebas-neue)' }}
-            >
-              TILES
-            </h3>
-            <p 
-              className="text-foreground/60 text-sm leading-relaxed"
-              style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
-            >
-              Tile it your way.
-            </p>
-          </div>
-
-          {/* Navigation */}
-          <div>
-            <h4 
-              className="text-sm font-semibold uppercase tracking-wider text-foreground/70 mb-4"
-              style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
-            >
-              {t('navigation')}
-            </h4>
-            <ul className="space-y-2">
-              <li>
-                <Link 
-                  href={localizedHref()}
-                  className="text-foreground/60 hover:text-foreground transition-colors text-sm"
-                  style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
-                >
-                  {t('home')}
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  href={localizedHref('/about')} 
-                  className="text-foreground/60 hover:text-foreground transition-colors text-sm"
-                  style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
-                >
-                  {t('about')}
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  href={localizedHref('/contact')} 
-                  className="text-foreground/60 hover:text-foreground transition-colors text-sm"
-                  style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
-                >
-                  {t('contact')}
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  href={localizedHref('/blog')} 
-                  className="text-foreground/60 hover:text-foreground transition-colors text-sm"
-                  style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
-                >
-                  {t('blog')}
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Collections */}
-          <div>
-            <h4 
-              className="text-sm font-semibold uppercase tracking-wider text-foreground/70 mb-4"
-              style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
-            >
-              {t('collections')}
-            </h4>
-            <ul className="space-y-2">
-              <li>
-                <Link 
-                  href={localizedHref('/mono')} 
-                  className="text-foreground/60 hover:text-foreground transition-colors text-sm"
-                  style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
-                >
-                  Mono
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  href={localizedHref('/mosaic')} 
-                  className="text-foreground/60 hover:text-foreground transition-colors text-sm"
-                  style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
-                >
-                  Mosaic
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  href={localizedHref('/mirror')} 
-                  className="text-foreground/60 hover:text-foreground transition-colors text-sm"
-                  style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
-                >
-                  Mirror
-                </Link>
-              </li>
-            </ul>
-          </div>
+    <footer className="bg-white text-sm text-[#5F5F5F]">
+      <Container className="flex flex-wrap justify-between gap-8 py-12">
+        <div>
+          <BrandLogo href={localizedHref()} height={24} />
+          <p className="mt-2.5 mb-0">{t('tagline')}</p>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-8 md:mt-12 pt-8 border-t border-foreground/10">
-          <div className="flex flex-col items-center gap-2 md:flex-row md:justify-between">
-            <div 
-              className="flex items-center gap-2 text-foreground/50 text-xs"
-              style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
-            >
-              <svg
-                className="w-3.5 h-3.5 text-foreground/60"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <path
-                  d="M12 2.75C8.96 2.75 6.5 5.21 6.5 8.25C6.5 11.79 10.05 15.86 11.64 17.57C11.84 17.79 12.16 17.79 12.36 17.57C13.95 15.86 17.5 11.79 17.5 8.25C17.5 5.21 15.04 2.75 12 2.75Z"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M12 10.25C12.9665 10.25 13.75 9.4665 13.75 8.5C13.75 7.5335 12.9665 6.75 12 6.75C11.0335 6.75 10.25 7.5335 10.25 8.5C10.25 9.4665 11.0335 10.25 12 10.25Z"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              <span>Novi Sad, Srbija</span>
-            </div>
+        <div className="flex flex-wrap gap-14">
+          <div className="flex flex-col gap-2">
+            <span className="text-[#111111]">{t('collections')}</span>
+            <Link href={localizedHref('/mono')} className={linkClass}>
+              Mono
+            </Link>
+            <Link href={localizedHref('/mosaic')} className={linkClass}>
+              Mosaic
+            </Link>
+            <Link href="/ponuda" className={linkClass}>
+              {t('tileOffer')}
+            </Link>
+            <Link href={localizedHref('/gallery')} className={linkClass}>
+              {t('gallery')}
+            </Link>
+            <Link href={configuratorPath(locale)} className={linkClass}>
+              {t('configurator')}
+            </Link>
+          </div>
 
-            <p 
-              className="text-center md:text-right text-foreground/40 text-xs"
-              style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
-            >
-              © {new Date().getFullYear()} Tiles. All rights reserved.
-            </p>
+          <div className="flex flex-col gap-2">
+            <span className="text-[#111111]">{t('brand')}</span>
+            <Link href={localizedHref('/about')} className={linkClass}>
+              {t('about')}
+            </Link>
+            <Link href={localizedHref('/blog')} className={linkClass}>
+              {t('blog')}
+            </Link>
+            <Link href={localizedHref('/contact')} className={linkClass}>
+              {t('contact')}
+            </Link>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <span className="text-[#111111]">{t('location')}</span>
+            <span>{t('copyright')}</span>
           </div>
         </div>
-      </div>
+      </Container>
     </footer>
   );
 }

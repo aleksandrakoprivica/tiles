@@ -1,11 +1,12 @@
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { generateMetadata as genMeta } from '../../lib/metadata';
-import { locales, type Locale } from '@/i18n';
 import { getBlogPosts } from '../../lib/blog';
-import { BlogCard } from '../../components/blog-card';
+import { Container } from '../../components/container';
+import { Button } from '../../components/button';
+import { SectionHeading } from '../../components/section-heading';
+import type { Locale } from '@/i18n';
 
 export const dynamic = 'force-dynamic';
 export const dynamicParams = true;
@@ -21,61 +22,71 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return genMeta({
     title: t('indexTitle'),
     description: t('indexDescription'),
-    image: '/og-image.jpg',
     path: `/${locale}/blog`,
     locale,
-    keywords:
-      locale === 'sr'
-        ? ['klub sto', 'noćni stočić', 'stolovi od keramike', 'stolovi od pločica', 'sto za dnevnu sobu']
-        : ['coffee table', 'nightstand', 'ceramic tables', 'tile tables'],
   });
 }
 
 export default async function BlogIndexPage({ params }: PageProps) {
   const { locale } = await params;
-  if (!locales.includes(locale as Locale)) {
-    notFound();
-  }
-
   const loc = locale as Locale;
   const t = await getTranslations({ locale: loc, namespace: 'blog' });
-  const common = await getTranslations({ locale: loc, namespace: 'common' });
   const posts = getBlogPosts(loc);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div className="max-w-6xl mx-auto px-4 md:px-8 pt-6">
-        <Link
-          href={`/${loc}`}
-          className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-foreground/60 hover:text-foreground transition-colors"
-          style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
-        >
-          {common('backHome')}
-        </Link>
-      </div>
-
-      <section className="max-w-6xl mx-auto px-4 md:px-8 py-12 md:py-20 space-y-6">
-        <h1
-          className="text-5xl md:text-7xl leading-tight"
-          style={{ fontFamily: 'var(--font-bebas-neue)' }}
-        >
-          {t('indexTitle')}
-        </h1>
-        <p
-          className="text-base md:text-lg text-foreground/70 max-w-2xl"
-          style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
-        >
+    <>
+      <Container
+        as="section"
+        className="flex flex-wrap items-end justify-between gap-8 pb-[72px] pt-14"
+      >
+        <div>
+          <p className="mb-6 mt-0 text-[13px] text-[#5F5F5F]">{t('eyebrow')}</p>
+          <h1 className="m-0 font-[family-name:var(--font-inter-tight)] text-[clamp(44px,6vw,88px)] font-light leading-none tracking-[-2.5px] text-[#111111]">
+            {t('indexTitle')}
+          </h1>
+        </div>
+        <p className="m-0 max-w-[380px] flex-[0_1_380px] text-base leading-[1.6] text-[#5F5F5F]">
           {t('indexIntro')}
         </p>
-      </section>
+      </Container>
 
-      <section className="max-w-6xl mx-auto px-4 md:px-8 pb-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {posts.map((post) => (
-            <BlogCard key={post.slug} href={`/${loc}/blog/${post.slug}`} post={post} />
-          ))}
-        </div>
+      <Container as="section" className="pb-[120px]">
+        {posts.map((post, index) => {
+          const isFirst = index === 0;
+          const isLast = index === posts.length - 1;
+          return (
+            <Link
+              key={post.slug}
+              href={`/${loc}/blog/${post.slug}`}
+              className={`flex flex-wrap gap-6 py-9 text-[#111111] no-underline hover:text-[#5F5F5F] md:gap-12 ${
+                isFirst ? 'border-t border-[#111111]' : 'border-t border-[#E4E4E1]'
+              } ${isLast ? 'border-b border-[#E4E4E1]' : ''}`}
+            >
+              <span className="w-20 flex-none text-[13px] text-[#5F5F5F]">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <span className="flex min-w-0 flex-[1_1_420px] flex-col gap-2.5">
+                <span className="font-[family-name:var(--font-inter-tight)] text-[clamp(26px,2.6vw,36px)] font-normal leading-[1.1] tracking-[-0.6px]">
+                  {post.title}
+                </span>
+                <span className="max-w-[620px] text-base leading-[1.6] text-[#5F5F5F]">
+                  {post.description}
+                </span>
+              </span>
+              <span className="flex-none self-center text-sm">{t('readMore')}</span>
+            </Link>
+          );
+        })}
+      </Container>
+
+      <section className="bg-[#F4F4F2]">
+        <Container className="flex flex-wrap items-end justify-between gap-8 py-[70px] md:py-[100px]">
+          <SectionHeading className="max-w-[640px]">{t('ctaTitle')}</SectionHeading>
+          <Button href={`/${loc}/contact`} variant="primary">
+            {t('ctaButton')}
+          </Button>
+        </Container>
       </section>
-    </div>
+    </>
   );
 }

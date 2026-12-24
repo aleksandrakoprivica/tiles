@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "tiles.rs" }],
+      "destination": "https://www.tiles.rs/:path*",
+      "permanent": true
+    }
+  ]
+}

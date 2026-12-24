@@ -16,8 +16,8 @@ Align the nightstand top with the mattress, usually 50–60 cm. A 40–55 cm wid
 
 ## Ceramic tables beside the bed
 
-Ceramic tables beside the bed handle cream, a glass and dust. Wipe a ceramic nightstand with a damp cloth. A mirror nightstand returns lamplight. A Mono nightstand stays quiet. A Mosaic nightstand brings colour and remains a ceramic table.
+Ceramic tables beside the bed handle cream, a glass and dust. Wipe a ceramic nightstand with a damp cloth. A Mono nightstand stays quiet. A Mosaic nightstand brings colour and remains a ceramic table.
 
-Browse the collections: [Mono](/en/mono), [Mosaic](/en/mosaic), [Mirror](/en/mirror).
+Browse the collections: [Mono](/en/mono) and [Mosaic](/en/mosaic).
 
 Send bed height and clearance via [contact](/en/contact) — we will propose a nightstand to measure.

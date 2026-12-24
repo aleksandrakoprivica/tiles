@@ -25,8 +25,8 @@ Keramika kao materijal za površinu klub stola ima nekoliko konkretnih prednosti
 - **Otpornost na ogrebotine** – keramička površina je tvrđa od drveta i mnogo otpornija na svakodnevno habanje.
 - **Otpornost na toplotu** – vrela šolja ili posuda ne ostavljaju trag na površini.
 - **Lako održavanje** – dovoljno je brisanje vlažnom krpom, bez potrebe za posebnim sredstvima.
-- **Otpornost na fleke** – keramika ne upija tečnosti kao što to mogu drvo ili pojedini kompoziti.
-- **Estetika** – keramičke ploče mogu imitirati mermer, beton ili drvo, uz mnogo manje održavanja od originalnih materijala.
+- **Otpornost na fleke** – keramika ne upija tečnosti kao što to mogu drvo ili neki drugi materijali.
+- **Estetika** – keramičke pločice mogu imati izgled mermera, betona ili drveta, uz mnogo manje održavanja od originalnih materijala.
 
 ![Keramički klub sto u minimalističkoj dnevnoj sobi](/blog-keramicki-klub-sto-2.jpg)
 
@@ -56,7 +56,7 @@ Keramički klub sto se najčešće bira za:
 - enterijere različitih stilova i paleta boja, s obzirom da su keramičke površine dostupne u širokom rasponu tonova i tekstura,
 - prostore gde se sto svakodnevno koristi i gde je praktičnost jednako važna kao izgled.
 
-Uz bež ugaonu garnituru, na primer, dobro funkcionišu keramičke površine u toplim, kamenim ili peščanim nijansama, koje vizuelno „umekšavaju“ prostor bez dodatnog kontrasta.
+Uz bež ugaonu garnituru, na primer, dobro funkcionišu keramičke pločice u toplim nijansama sa izgledom kamena ili peščanim tonovima, koje vizuelno „umekšavaju“ prostor bez dodatnog kontrasta.
 
 ## Gde se proizvode Tiles klub stolovi?
 

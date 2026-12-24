@@ -1,27 +1,36 @@
 import createMiddleware from 'next-intl/middleware';
+import { NextRequest } from 'next/server';
 import { locales } from './i18n';
 
-export default createMiddleware({
-  // A list of all locales that are supported
+const intlMiddleware = createMiddleware({
   locales,
-
-  // Used when no locale matches
   defaultLocale: 'sr',
-  
-  // Always use default locale, ignore browser preferences
   localePrefix: 'always',
-  
-  // Disable automatic locale detection to always use Serbian as default
-  localeDetection: false
+  localeDetection: false,
 });
 
-export const config = {
-  // Match only internationalized pathnames
-  matcher: [
-    // Match all pathnames except for
-    // - … if they start with `/api`, `/_next` or `/_vercel`
-    // - … the ones containing a dot (e.g. `favicon.ico`)
-    '/((?!api|_next|_vercel|.*\\..*).*)'
-  ]
-};
+/** Attach a request header that Server Components can read via headers(). */
+function withRequestLocale(response: Response, locale: string) {
+  response.headers.set('x-middleware-request-x-tiles-locale', locale);
+  const existing = response.headers.get('x-middleware-override-headers');
+  const next = existing
+    ? `${existing},x-tiles-locale`
+    : 'x-tiles-locale';
+  response.headers.set('x-middleware-override-headers', next);
+  return response;
+}
 
+export default function middleware(request: NextRequest) {
+  const first = request.nextUrl.pathname.split('/').filter(Boolean)[0];
+  const locale =
+    first && (locales as readonly string[]).includes(first) ? first : 'sr';
+
+  const response = intlMiddleware(request);
+  return withRequestLocale(response, locale);
+}
+
+export const config = {
+  matcher: [
+    '/((?!api|_next|_vercel|ponuda|.*\\..*).*)',
+  ],
+};

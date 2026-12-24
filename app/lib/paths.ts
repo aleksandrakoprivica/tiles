@@ -6,6 +6,11 @@ export function switchLocalePath(
   fromLocale: string,
   toLocale: Locale
 ): string {
+  // Locale-agnostic routes stay absolute (no /en or /sr prefix).
+  if (pathname === '/ponuda' || pathname.startsWith('/ponuda/')) {
+    return '/ponuda';
+  }
+
   const withoutLocale = pathname.replace(new RegExp(`^/${fromLocale}(?=/|$)`), '') || '/';
   const segment = withoutLocale.replace(/^\//, '');
 
@@ -18,6 +23,10 @@ export function switchLocalePath(
 
   if (segment === 'blog') {
     return `/${toLocale}/blog`;
+  }
+
+  if (segment === 'konfigurator' || segment === 'configurator') {
+    return toLocale === 'en' ? '/en/configurator' : '/sr/konfigurator';
   }
 
   if (withoutLocale === '/') {

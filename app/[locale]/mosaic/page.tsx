@@ -1,221 +1,197 @@
-import Image from "next/image";
-import Link from "next/link";
+import Image from 'next/image';
+import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { generateMetadata as genMeta } from '../../lib/metadata';
+import { Container } from '../../components/container';
+import { Button } from '../../components/button';
+import { SectionHeading } from '../../components/section-heading';
+import { JsonLd } from '../../components/json-ld';
+import { breadcrumbJsonLd } from '../../lib/structured-data';
+import { galleryPath } from '../../lib/gallery';
 
 export const dynamic = 'force-dynamic';
 export const dynamicParams = true;
 
+const INSTAGRAM_DM = 'https://ig.me/m/madeoftiles';
+const PHONE_LINK = 'tel:+381695445889';
+
 export async function generateMetadata({
-  params
+  params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'mosaic' });
-  
+  const t = await getTranslations({ locale, namespace: 'mosaicPage' });
+
   return genMeta({
-    title: t('title'),
-    description: t('description'),
-    image: '/mosaiccollection.jpg',
+    title: t('metaTitle'),
+    description: t('metaDescription'),
+    image: '/images/ilustracije/mosaic-3d-v2-hero.jpg',
     path: `/${locale}/mosaic`,
     locale,
   });
 }
 
 export default async function MosaicPage({
-  params
+  params,
 }: {
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  // Explicitly pass locale and namespace to ensure correct language is used
-  const t = await getTranslations({ locale, namespace: 'mosaic' });
+  const t = await getTranslations({ locale, namespace: 'mosaicPage' });
   const common = await getTranslations({ locale, namespace: 'common' });
-  
-  const specs = [
-    { label: t('specs.leadTime'), value: t('specs.leadTimeValue') },
-    { label: t('specs.use'), value: t('specs.useValue') },
+
+  const patterns = [
+    {
+      title: t('patternSolidTitle'),
+      copy: t('patternSolidCopy'),
+      image: '/images/ilustracije/mosaic-3d-v2-jednobojno.jpg',
+    },
+    {
+      title: t('patternCheckTitle'),
+      copy: t('patternCheckCopy'),
+      image: '/images/ilustracije/mosaic-3d-v2-sahovska.jpg',
+    },
+    {
+      title: t('patternContrastTitle'),
+      copy: t('patternContrastCopy'),
+      image: '/images/ilustracije/mosaic-3d-v2-kontrastna-fuga.jpg',
+    },
   ];
 
-  const materialCards = [
-    {
-      title: t('material.title'),
-      copy: t('material.description'),
-    },
-    {
-      title: t('care.title'),
-      copy: t('care.description'),
-    },
+  const specs = [
+    { label: t('specMaterial'), value: t('specMaterialValue') },
+    { label: t('specPieces'), value: t('specPiecesValue') },
+    { label: t('specDimensions'), value: t('specDimensionsValue') },
+    { label: t('specLead'), value: t('specLeadValue') },
+    { label: t('specDelivery'), value: t('specDeliveryValue') },
+    { label: t('specUse'), value: t('specUseValue') },
+    { label: t('specCare'), value: t('specCareValue') },
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div className="max-w-6xl mx-auto px-4 md:px-8 pt-4 md:pt-6">
-        <Link
-          href={`/${locale}`}
-          className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-foreground/60 hover:text-foreground transition-colors"
-          style={{ fontFamily: "var(--font-ibm-plex-mono)" }}
-        >
-          <svg
-            className="w-3 h-3"
-            viewBox="0 0 12 12"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M4.5 2L1 6L4.5 10"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M1 6H11"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-          </svg>
-          {common('backHome')}
-        </Link>
-      </div>
-
-      {/* Hero */}
-      <section className="max-w-6xl mx-auto px-4 md:px-8 pt-6 pb-10 md:py-20">
-        <div className="flex flex-col md:flex-row items-stretch gap-6 md:gap-14">
-          <div className="md:w-5/12 flex flex-col justify-between h-full">
-            <div className="space-y-8 md:space-y-12">
-              <h1
-                className="text-5xl md:text-7xl leading-tight"
-                style={{ fontFamily: "var(--font-bebas-neue)" }}
-              >
-                {t('title')}
-              </h1>
-              <p
-                className="text-base md:text-lg text-foreground/70 whitespace-pre-line"
-                style={{ fontFamily: "var(--font-ibm-plex-mono)" }}
-              >
-                {t('description')}
-              </p>
+    <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: common('home'), path: `/${locale}` },
+          { name: 'Mosaic', path: `/${locale}/mosaic` },
+        ])}
+      />
+      <Container as="section" className="pb-16 pt-14">
+        <p className="mb-6 mt-0 text-[13px] text-[#5F5F5F]">
+          <Link href={`/${locale}`} className="text-[#5F5F5F] no-underline hover:text-[#111111]">
+            {common('home')}
+          </Link>
+          {' / '}
+          {common('collections')}
+          {' / '}
+          Mosaic
+        </p>
+        <div className="flex flex-wrap items-end justify-between gap-10">
+          <h1 className="m-0 min-w-0 flex-[1_1_480px] font-[family-name:var(--font-inter-tight)] text-[clamp(72px,12vw,180px)] font-light leading-[0.9] tracking-[-6px] text-[#111111]">
+            Mosaic
+          </h1>
+          <div className="flex max-w-[380px] flex-[0_1_380px] flex-col gap-6">
+            <p className="m-0 text-lg leading-[1.6] text-[#5F5F5F]">{t('intro')}</p>
+            <div className="flex flex-wrap gap-2.5">
+              <Button href={`/${locale}/contact`} variant="primary">
+                {t('sendInquiry')}
+              </Button>
+              <Button href={galleryPath(locale, 'mosaic')} variant="secondary">
+                {t('viewTables')}
+              </Button>
             </div>
-
-            <div className="grid grid-cols-2 gap-4 text-center text-xs uppercase tracking-wide mt-auto pt-8 md:pt-12">
-              {specs.map((item) => (
-                <div
-                  key={item.label}
-                  className="border border-foreground/10 py-4"
-                  style={{ fontFamily: "var(--font-ibm-plex-mono)" }}
-                >
-                  <p className="text-foreground/50 mb-1">{item.label}</p>
-                  <p className="text-sm text-foreground/90 normal-case">
-                    {item.value}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="md:flex-1 relative w-full aspect-[5/6] md:aspect-[3/4] rounded-sm overflow-hidden">
-            <Image
-              src="/mosaic-hero.png"
-              alt="Mosaic klub sto od keramike"
-              fill
-              className="object-contain"
-              priority
-              sizes="(min-width: 1024px) 55vw, 100vw"
-            />
           </div>
         </div>
-      </section>
+      </Container>
 
-      {/* Material Story */}
-      <section className="bg-[var(--color-grey)]/6 border-t border-b border-foreground/10">
-        <div className="max-w-6xl mx-auto px-4 md:px-8 py-10 md:py-14 grid md:grid-cols-2 gap-6">
-          {materialCards.map((card) => (
-            <div
-              key={card.title}
-              className="bg-background/70 border border-foreground/10 rounded-sm p-6 flex flex-col gap-3"
-            >
-              <p
-                className="text-xs uppercase tracking-[0.2em] text-foreground/50"
-                style={{ fontFamily: "var(--font-ibm-plex-mono)" }}
-              >
-                {card.title}
-              </p>
-              <p
-                className="text-base text-foreground/80 leading-relaxed"
-                style={{ fontFamily: "var(--font-ibm-plex-mono)" }}
-              >
-                {card.copy}
-              </p>
+      <Container as="section">
+        <div className="relative h-[clamp(320px,42vw,580px)] overflow-hidden bg-[#F4F4F2]">
+          <Image
+            src="/images/ilustracije/mosaic-3d-v2-hero.jpg"
+            alt={t('heroAlt')}
+            fill
+            priority
+            className="object-contain object-center p-3 md:p-6"
+            sizes="(min-width: 1360px) 1360px, 100vw"
+          />
+        </div>
+      </Container>
+
+      <Container as="section" className="pb-10 pt-[70px] md:pt-[120px]">
+        <SectionHeading className="mb-3">{t('patternsTitle')}</SectionHeading>
+        <p className="mb-12 mt-0 text-[15px] text-[#5F5F5F]">{t('patternsIntro')}</p>
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {patterns.map((pattern) => (
+            <div key={pattern.title} className="flex flex-col gap-4">
+              <div className="relative aspect-[4/3] overflow-hidden bg-[#F4F4F2]">
+                <Image
+                  src={pattern.image}
+                  alt={pattern.title}
+                  fill
+                  className="object-cover"
+                  sizes="(min-width: 1024px) 33vw, 100vw"
+                />
+              </div>
+              <h3 className="m-0 text-[17px] font-medium text-[#111111]">{pattern.title}</h3>
+              <p className="m-0 text-[15px] leading-[1.6] text-[#5F5F5F]">{pattern.copy}</p>
             </div>
           ))}
         </div>
-      </section>
+      </Container>
 
-      {/* Gallery + Details */}
-      <section className="max-w-6xl mx-auto px-4 md:px-8 py-12 md:py-20 space-y-10 md:space-y-14">
-        <div className="grid md:grid-cols-5 gap-8">
-          <div className="md:col-span-2 space-y-5">
-            <p
-              className="text-sm uppercase tracking-[0.2em] text-foreground/50"
-              style={{ fontFamily: "var(--font-ibm-plex-mono)" }}
-            >
-              {t('whyMosaic')}
-            </p>
-            <p
-              className="text-lg md:text-xl text-foreground/80 leading-relaxed"
-              style={{ fontFamily: "var(--font-ibm-plex-mono)" }}
-            >
-              {t('whyMosaicDescription')}
-            </p>
-          </div>
-
-          <div className="md:col-span-3">
-            <div className="relative w-full aspect-[6/3] rounded-sm overflow-hidden border border-foreground/10">
-              <Image
-                src="/mosaic3.png"
-                alt="Mosaic styling 1"
-                fill
-                className="object-cover"
-                sizes="(min-width: 768px) 60vw, 100vw"
-              />
+      <Container as="section" className="flex flex-wrap gap-12 py-[70px] md:py-[100px]">
+        <SectionHeading className="min-w-0 flex-[1_1_300px]">
+          {t('specsTitle')}
+        </SectionHeading>
+        <dl className="m-0 grid min-w-0 flex-[999_1_600px] grid-cols-[minmax(140px,1fr)_minmax(0,2fr)] border-t border-[#111111] text-[15px]">
+          {specs.map((row) => (
+            <div key={row.label} className="contents">
+              <dt className="border-b border-[#E4E4E1] py-[18px] text-[#5F5F5F]">{row.label}</dt>
+              <dd className="m-0 border-b border-[#E4E4E1] py-[18px] text-[#111111]">{row.value}</dd>
             </div>
-          </div>
+          ))}
+        </dl>
+      </Container>
+
+
+      <Container as="section" className="pb-[70px] md:pb-[100px]">
+        <SectionHeading className="mb-5">{t('aboutTitle')}</SectionHeading>
+        <p className="m-0 max-w-[720px] text-[17px] leading-[1.7] text-[#5F5F5F]">
+          {t('aboutBody')}
+        </p>
+        <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
+          <Link
+            href={`/${locale}/blog/${locale === 'sr' ? 'keramicki-klub-stolovi' : 'ceramic-coffee-tables'}`}
+            className="text-[#111111] underline underline-offset-4"
+          >
+            {t('relatedBlogCoffee')}
+          </Link>
+          <Link
+            href={`/${locale}/blog/${locale === 'sr' ? 'kako-izabrati-klub-sto' : 'how-to-choose-a-coffee-table'}`}
+            className="text-[#111111] underline underline-offset-4"
+          >
+            {t('relatedBlogGuide')}
+          </Link>
         </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="relative aspect-[3/4] rounded-sm overflow-hidden border border-foreground/10">
-            <Image
-              src="/mosaicblue.jpeg"
-              alt="Mosaic styling detail"
-              fill
-              className="object-cover"
-              sizes="(min-width: 768px) 33vw, 100vw"
-            />
+      </Container>
+
+      <section className="bg-[#111111] text-white">
+        <Container className="flex flex-wrap items-end justify-between gap-8 py-[70px] md:py-[100px]">
+          <SectionHeading size="md" className="max-w-[720px] text-white">
+            {t('ctaTitle')}
+          </SectionHeading>
+          <div className="flex flex-wrap gap-2.5">
+            <Button href={INSTAGRAM_DM} external variant="inverse">
+              Instagram
+            </Button>
+            <Button href={PHONE_LINK} variant="inverseOutline">
+              +381 69 544 5889
+            </Button>
           </div>
-          <div className="relative aspect-[3/4] rounded-sm overflow-hidden border border-foreground/10">
-            <Image
-              src="/mosaic-checkered.png"
-              alt="Mosaic sto od keramike u plavo-belom dezenu"
-              fill
-              className="object-cover object-[center_65%]"
-              sizes="(min-width: 768px) 33vw, 100vw"
-            />
-          </div>
-          <div className="relative aspect-[3/4] rounded-sm overflow-hidden border border-foreground/10">
-            <Image
-              src="/mosaic5.png"
-              alt="Mosaic styling 2"
-              fill
-              className="object-cover"
-              sizes="(min-width: 768px) 33vw, 100vw"
-            />
-          </div>
-        </div>
+        </Container>
       </section>
-    </div>
+    </>
   );
 }
