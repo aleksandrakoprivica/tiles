@@ -77,4 +77,4 @@ Stolovi od keramike kombinuju estetiku i praktičnost, otporni su na svakodnevnu
 
 Drvo i staklo su solidni, uobičajeni izbori, ali kada je u pitanju kombinacija izdržljivosti, jedinstvenog karaktera i lakog održavanja, ručno rađena keramika i pločice jednostavno nemaju konkurenciju. Kompaktan, jednostavan pravougaoni ili kvadratni oblik i autentična tekstura čine kombinaciju koja se uklapa u gotovo svaki prostor i svaki stil. Umesto da tragate za savršenim kompromisom, izaberite sto koji je napravljen da se prilagodi Vašem domu.
 
-Pogledajte TILES kolekcije [Mono](/sr/mono), [Mosaic](/sr/mosaic) i [Mirror](/sr/mirror). Hajde da napravimo komad koji je baš za Vaš prostor. Pišite nam na [kontakt](/sr/contact).
+Pogledajte TILES kolekcije [Mono](/sr/mono) i [Mosaic](/sr/mosaic). Hajde da napravimo komad koji je baš za Vaš prostor. Pišite nam na [kontakt](/sr/contact).

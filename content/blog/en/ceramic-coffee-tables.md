@@ -25,8 +25,8 @@ Ceramic as a coffee-table surface has several concrete benefits:
 - **Scratch resistance** – a ceramic surface is harder than wood and far more resistant to everyday wear.
 - **Heat resistance** – a hot cup or dish will not leave a mark on the surface.
 - **Easy maintenance** – wiping with a damp cloth is enough; no special products are required.
-- **Stain resistance** – ceramic does not absorb liquids the way wood or some composites can.
-- **Aesthetics** – ceramic slabs can imitate marble, concrete, or wood, with far less maintenance than the original materials.
+- **Stain resistance** – ceramic does not absorb liquids the way wood or some other materials can.
+- **Aesthetics** – ceramic tiles can have the look of marble, concrete, or wood, with far less maintenance than the original materials.
 
 ![Ceramic coffee table in a minimalist living room](/blog-keramicki-klub-sto-2.jpg)
 
@@ -56,7 +56,7 @@ A ceramic coffee table is most often chosen for:
 - interiors of different styles and color palettes, since ceramic surfaces come in a wide range of tones and textures,
 - spaces where the table is used every day and practicality matters as much as appearance.
 
-With a beige corner sofa, for example, ceramic surfaces in warm stone or sand tones work especially well — they soften the room visually without adding harsh contrast.
+With a beige corner sofa, for example, ceramic tiles in warm stone-look or sand tones work especially well — they soften the room visually without adding harsh contrast.
 
 ## Where are Tiles coffee tables made?
 

@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
+import { SITE_NAME, SITE_URL, absoluteUrl } from './site';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.tiles.rs';
-const siteName = 'Tiles';
-const defaultDescription = 'Tile it your way. Custom designs for your space.';
-const defaultImage = '/maintilesnew.jpg';
+const defaultDescription =
+  'Ručno rađeni stolovi od keramičkih pločica po meri. Dostava po celoj Srbiji.';
+const defaultImage = '/images/enterijer-svetli.jpg';
 
 interface MetadataParams {
   title?: string;
@@ -17,7 +17,15 @@ interface MetadataParams {
   languagePaths?: {
     en: string;
     sr: string;
-  };
+  } | null;
+}
+
+function formatTitle(title?: string): string {
+  if (!title) return SITE_NAME;
+  const cleaned = title.replace(/\s*[|–—-]\s*Tiles\s*$/i, '').trim();
+  if (!cleaned) return SITE_NAME;
+  if (/\| Tiles$/i.test(cleaned)) return cleaned;
+  return `${cleaned} | ${SITE_NAME}`;
 }
 
 export function generateMetadata({
@@ -28,61 +36,69 @@ export function generateMetadata({
   locale = 'sr',
   type = 'website',
   noindex = false,
-  keywords = ['tiles', 'custom tables', 'handcrafted furniture', 'marble tables', 'mirror tables', 'tile furniture', 'custom design', 'club table', 'table', 'tiled table', 'tiles', 'mosaic table', 'mirror table', 'stolovi', 'nocni stocic', 'stolovi od plocica', 'ogledalo stolovi', 'mermer stolovi','coffee tables', 'rucno radjeni stolovi', 'stolovi plocice', 'stolovi mermer', 'mermerni stolovi', 'stolovi od ogledala', 'stolovi ogledalo', 'stolovi plocice u boji','stolovi male plocice'],
+  keywords = [
+    'klub sto po meri',
+    'sto od pločica',
+    'klub sto od keramike',
+    'noćni stočić po meri',
+    'sto od mozaika',
+    'klub sto Novi Sad',
+    'klub sto Srbija',
+    'tile coffee table',
+    'custom coffee table Serbia',
+  ],
   languagePaths,
 }: MetadataParams): Metadata {
-  const fullTitle = title ? `${title} | ${siteName}` : siteName;
-  const url = `${siteUrl}${path}`;
-  // Construct absolute URL for Open Graph images (required by most social platforms)
-  const imageUrl = image.startsWith('http') 
-    ? image 
-    : `${siteUrl}${image.startsWith('/') ? image : `/${image}`}`;
-
-  // Detect image type and dimensions based on filename
-  const isJpeg = image.toLowerCase().endsWith('.jpg') || image.toLowerCase().endsWith('.jpeg');
-  const isOgImage = image.includes('og-image');
+  const fullTitle = formatTitle(title);
+  const url = absoluteUrl(path);
+  const imageUrl = absoluteUrl(image);
+  const isJpeg =
+    image.toLowerCase().endsWith('.jpg') ||
+    image.toLowerCase().endsWith('.jpeg');
   const imageType = isJpeg ? 'image/jpeg' : 'image/png';
-  // Use optimized dimensions for og-image (1200x630), otherwise use original (2320x1280)
-  const imageWidth = isOgImage ? 1200 : 2320;
-  const imageHeight = isOgImage ? 630 : 1280;
 
-  // Extract path without locale for alternate language URLs
-  const pathWithoutLocale = path.replace(/^\/[a-z]{2}/, '') || '/';
-  const languageAlternates = languagePaths
-    ? {
-        en: `${siteUrl}${languagePaths.en}`,
-        sr: `${siteUrl}${languagePaths.sr}`,
-      }
-    : {
-        en: `${siteUrl}/en${pathWithoutLocale}`,
-        sr: `${siteUrl}/sr${pathWithoutLocale}`,
-      };
-  
+  const pathWithoutLocale = path.replace(/^\/[a-z]{2}/, '') || '';
+  const srPath =
+    languagePaths?.sr ??
+    `/sr${pathWithoutLocale === '/' ? '' : pathWithoutLocale}`;
+  const enPath =
+    languagePaths?.en ??
+    `/en${pathWithoutLocale === '/' ? '' : pathWithoutLocale}`;
+
+  const alternates: Metadata['alternates'] = {
+    canonical: url.split('?')[0],
+  };
+
+  if (languagePaths !== null && path !== '/ponuda' && !path.startsWith('/ponuda?')) {
+    alternates.languages = {
+      sr: absoluteUrl(srPath),
+      en: absoluteUrl(enPath),
+      'x-default': absoluteUrl(srPath),
+    };
+  }
+
   return {
     title: fullTitle,
     description,
     keywords,
-    authors: [{ name: siteName }],
-    creator: siteName,
-    publisher: siteName,
-    metadataBase: new URL(siteUrl),
-    alternates: {
-      canonical: url,
-      languages: languageAlternates,
-    },
+    authors: [{ name: SITE_NAME }],
+    creator: SITE_NAME,
+    publisher: SITE_NAME,
+    metadataBase: new URL(SITE_URL),
+    alternates,
     openGraph: {
       type,
       title: fullTitle,
       description,
-      url,
-      siteName,
+      url: url.split('?')[0],
+      siteName: SITE_NAME,
       locale: locale === 'sr' ? 'sr_RS' : 'en_US',
       images: [
         {
           url: imageUrl,
-          width: imageWidth,
-          height: imageHeight,
-          alt: title || siteName,
+          width: 1200,
+          height: 630,
+          alt: fullTitle,
           type: imageType,
         },
       ],
@@ -94,19 +110,11 @@ export function generateMetadata({
       images: [
         {
           url: imageUrl,
-          width: imageWidth,
-          height: imageHeight,
-          alt: title || siteName,
+          width: 1200,
+          height: 630,
+          alt: fullTitle,
         },
       ],
-    },
-    other: {
-      'og:image': imageUrl,
-      'og:image:url': imageUrl,
-      'og:image:secure_url': imageUrl,
-      'og:image:type': imageType,
-      'og:image:width': String(imageWidth),
-      'og:image:height': String(imageHeight),
     },
     robots: {
       index: !noindex,
@@ -116,10 +124,5 @@ export function generateMetadata({
         follow: !noindex,
       },
     },
-    icons: {
-      icon: '/favicon.ico',
-      apple: '/favicon.ico',
-    },
   };
 }
-

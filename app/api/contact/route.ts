@@ -3,7 +3,7 @@ import { Resend } from 'resend';
 
 const TO_EMAIL = process.env.CONTACT_TO_EMAIL || 'tileityourway@gmail.com';
 const FROM_EMAIL =
-  process.env.RESEND_FROM_EMAIL || 'TILES Contact <onboarding@resend.dev>';
+  process.env.RESEND_FROM_EMAIL || 'tiles <onboarding@resend.dev>';
 
 export async function POST(request: Request) {
   try {

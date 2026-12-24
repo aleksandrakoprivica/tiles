@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 export function ContactForm() {
   const t = useTranslations('contactPage.form');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [submittedName, setSubmittedName] = useState('');
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -13,13 +14,14 @@ export function ContactForm() {
 
     const form = event.currentTarget;
     const formData = new FormData(form);
+    const name = String(formData.get('name') || '').trim();
 
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: formData.get('name'),
+          name,
           email: formData.get('email'),
           phone: formData.get('phone'),
           message: formData.get('message'),
@@ -31,6 +33,7 @@ export function ContactForm() {
         return;
       }
 
+      setSubmittedName(name);
       form.reset();
       setStatus('success');
     } catch {
@@ -38,107 +41,83 @@ export function ContactForm() {
     }
   }
 
+  const fieldClass =
+    'flex flex-col gap-2 text-[13px] font-medium text-[#111111]';
   const inputClass =
-    'w-full border border-foreground/15 bg-background px-4 py-3 text-sm text-foreground placeholder:text-foreground/40 focus:outline-none focus:border-foreground/40 transition-colors';
+    'box-border h-[50px] border border-[#C9C9C5] bg-white px-3.5 text-base font-normal text-[#111111] outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]';
+  const textareaClass =
+    'box-border resize-y border border-[#C9C9C5] bg-white px-3.5 py-3 text-base font-normal text-[#111111] outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]';
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <label className="block space-y-2">
-          <span
-            className="text-xs uppercase tracking-[0.2em] text-foreground/50"
-            style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
-          >
-            {t('name')}
-          </span>
-          <input
-            name="name"
-            type="text"
-            required
-            autoComplete="name"
-            className={inputClass}
-            style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
-          />
-        </label>
+    <form onSubmit={onSubmit} className="flex flex-col gap-5">
+      <h2 className="mb-1 mt-0 font-[family-name:var(--font-inter-tight)] text-2xl font-normal tracking-[-0.4px] text-[#111111]">
+        {t('title')}
+      </h2>
 
-        <label className="block space-y-2">
-          <span
-            className="text-xs uppercase tracking-[0.2em] text-foreground/50"
-            style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
-          >
-            {t('email')}
-          </span>
-          <input
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            className={inputClass}
-            style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
-          />
-        </label>
-      </div>
+      <label className={fieldClass}>
+        {t('name')}
+        <input
+          name="name"
+          type="text"
+          required
+          autoComplete="name"
+          className={inputClass}
+        />
+      </label>
 
-      <label className="block space-y-2">
-        <span
-          className="text-xs uppercase tracking-[0.2em] text-foreground/50"
-          style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
-        >
-          {t('phone')}
+      <label className={fieldClass}>
+        {t('email')}
+        <input
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          className={inputClass}
+        />
+      </label>
+
+      <label className={fieldClass}>
+        <span>
+          {t('phone')}{' '}
+          <span className="font-normal text-[#5F5F5F]">({t('phoneOptional')})</span>
         </span>
         <input
           name="phone"
           type="tel"
           autoComplete="tel"
           className={inputClass}
-          style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
         />
       </label>
 
-      <label className="block space-y-2">
-        <span
-          className="text-xs uppercase tracking-[0.2em] text-foreground/50"
-          style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
-        >
-          {t('message')}
-        </span>
+      <label className={fieldClass}>
+        {t('message')}
         <textarea
           name="message"
           required
           rows={6}
-          className={`${inputClass} resize-y min-h-[140px]`}
-          style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
+          className={textareaClass}
           placeholder={t('messagePlaceholder')}
         />
       </label>
 
-      <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-2">
-        <button
-          type="submit"
-          disabled={status === 'loading'}
-          className="inline-flex items-center justify-center border border-foreground/40 px-6 py-3 text-xs uppercase tracking-[0.3em] hover:bg-foreground hover:text-background transition-colors disabled:opacity-50 disabled:pointer-events-none"
-          style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
-        >
-          {status === 'loading' ? t('sending') : t('submit')}
-        </button>
+      <button
+        type="submit"
+        disabled={status === 'loading'}
+        className="inline-flex min-h-[52px] items-center self-start bg-[#111111] px-8 text-[15px] font-medium text-white disabled:opacity-50"
+      >
+        {status === 'loading' ? t('sending') : t('submit')}
+      </button>
 
-        {status === 'success' && (
-          <p
-            className="text-sm text-foreground/70"
-            style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
-          >
-            {t('success')}
-          </p>
-        )}
-        {status === 'error' && (
-          <p
-            className="text-sm text-red-600 dark:text-red-400"
-            style={{ fontFamily: 'var(--font-ibm-plex-mono)' }}
-          >
-            {t('error')}
-          </p>
-        )}
-      </div>
+      {status === 'success' && (
+        <p className="m-0 text-sm text-[#5F5F5F]" role="status">
+          {t('success', { name: submittedName || '' })}
+        </p>
+      )}
+      {status === 'error' && (
+        <p className="m-0 text-sm text-[#111111]" role="alert">
+          {t('error')}
+        </p>
+      )}
     </form>
   );
 }
