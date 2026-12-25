@@ -34,13 +34,13 @@ export const PLINTH = { height: 6, inset: 6 };
 
 /** The basic table. Plinth, wood and drawer are extras. */
 export const DEFAULT_CONFIG: TableConfig = {
-  kind: 'coffee', length: 100, width: 60, height: 36, tileId: '',
+  kind: 'coffee', length: 100, width: 60, height: 30, tileId: '',
   base: 'legs', plinthFinish: 'tile',
   wood: 'none', woodTone: 'smoked', platformHeight: 19, platformDepth: 45, mirror: false, drawer: 'none',
 };
 
 export const KINDS: Record<Kind, Pick<TableConfig, 'length' | 'width' | 'height'>> = {
-  coffee: { length: 100, width: 60, height: 36 },
+  coffee: { length: 100, width: 60, height: 30 },
   night: { length: 40, width: 40, height: 50 },
   console: { length: 120, width: 35, height: 80 },
 };
